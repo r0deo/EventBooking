@@ -1,6 +1,6 @@
 using EventBooking.Api.Infrastructure;
-using EventBooking.Api.Services;
-using EventBooking.Api.Infrastructure.Persistence;
+using EventBooking.Api.Services.EventService;
+using EventBooking.Api.Data;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

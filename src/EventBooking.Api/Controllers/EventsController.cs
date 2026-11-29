@@ -1,5 +1,5 @@
 using EventBooking.Api.Contracts;
-using EventBooking.Api.Services;
+using EventBooking.Api.Services.EventService;
 using Microsoft.AspNetCore.Mvc;
 
 namespace EventBooking.Api.Controllers;

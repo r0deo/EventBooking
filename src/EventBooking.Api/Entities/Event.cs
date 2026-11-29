@@ -6,8 +6,8 @@ public class Event
 
     public required string Name {get; set;}
     public required string Currency {get; set;}
-    public DateTimeOffset StarAt {get; set;}
-    
+    public DateTimeOffset StartDate {get; set;}
+
     public Guid VenueId {get; set;}
-    public Venue Venue {get; set;}
+    public Venue Venue {get; set;} = null!;
 }

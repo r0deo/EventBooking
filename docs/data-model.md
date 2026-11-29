@@ -34,6 +34,7 @@ erDiagram
 | Id | Guid | PK. |
 | VenueId | Guid | Required FK to Venue.Id. |
 | StartDate | DateTimeOffset | Event start time, stored in UTC. |
+| Currency | string | ISO 4217 code, exactly 3 characters (for example IQD, USD). |
 | Name | string | Event name. |
 
 ### Seat

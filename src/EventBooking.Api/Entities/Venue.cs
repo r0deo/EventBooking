@@ -8,7 +8,7 @@ public class Venue
    public required string Location {get; set;}
    public int Capacity {get; set;}
 
-   public List <Event> Events {get; set;} = null!;
-   public List <Seat> Seats {get; set;} = null!;
+   public List<Event> Events {get; set;} = [];
+   public List<Seat> Seats {get; set;} = [];
 
 }

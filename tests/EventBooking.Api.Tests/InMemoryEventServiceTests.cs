@@ -1,4 +1,4 @@
-using EventBooking.Api.Services;
+using EventBooking.Api.Services.EventService;
 using Microsoft.Extensions.Time.Testing;
 
 namespace EventBooking.Api.Tests;

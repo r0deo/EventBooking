@@ -1,6 +1,6 @@
 using EventBooking.Api.Contracts;
 
-namespace EventBooking.Api.Services;
+namespace EventBooking.Api.Services.EventService;
 
 public class InMemoryEventService : IEventService
 {

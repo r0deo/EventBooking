@@ -11,5 +11,5 @@ public class Event
     public Guid VenueId {get; set;}
     public Venue Venue {get; set;} = null!;
 
-    public List<EventSeat>? EventSeats {get; set;}
+    public List<EventSeat> EventSeats {get; set;} = [];
 }

@@ -9,4 +9,7 @@ public class BookingSeat
 
     public EventSeat? EventSeat {get; set;}
     public Guid EventSeatId {get; set;}
+
+    // Price captured at booking time.
+    public decimal Price {get; set;}
 }

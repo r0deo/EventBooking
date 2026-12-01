@@ -9,5 +9,5 @@ public class User
     public required string Email {get; set;}
 
     public UserRole Role {get; set;}
-    public List<BookingStatus>? Bookings {get; set;}
+    public List<Booking> Bookings {get; set;} = [];
 }

@@ -13,10 +13,10 @@ public class EventSeat
 
     public decimal Price {get; set;}
     public EventSeatStatus Status {get; set;}
-    public byte RowVersion {get; set;}
+    public byte[] RowVersion {get; set;} = [];
 
 
-    public DateTimeOffset HoldExpiresAt {get;set;}
+    public DateTimeOffset? HoldExpiresAt {get; set;}
     public User? HeldByUser {get; set;}
-    public Guid HeldByUserId {get; set;}
+    public Guid? HeldByUserId {get; set;}
 }

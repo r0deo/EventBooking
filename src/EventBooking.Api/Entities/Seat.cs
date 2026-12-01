@@ -9,4 +9,6 @@ public class Seat
 
     public Venue Venue {get; set;} = null!;
     public Guid VenueId {get; set;}
+
+    public List<EventSeat> EventSeats {get; set;} = new List<EventSeat>();
 }

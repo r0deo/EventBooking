@@ -18,6 +18,14 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     
 var app = builder.Build();
 
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    var time = scope.ServiceProvider.GetRequiredService<TimeProvider>();
+    await DevDataSeeder.SeedAsync(db, time);
+}
+
 // Wrap the middleware and endpoints below so their unhandled exceptions become ProblemDetails responses.
 app.UseExceptionHandler();
 

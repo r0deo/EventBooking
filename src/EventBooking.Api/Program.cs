@@ -11,8 +11,8 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
-// Reuse one service instance: the fixed event collection is initialized once and only read across requests.
-builder.Services.AddSingleton<IEventService, InMemoryEventService>();
+// Scoped, not singleton: EfEventService depends on the scoped AppDbContext (avoids a captive dependency).
+builder.Services.AddScoped<IEventService, EfEventService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
     

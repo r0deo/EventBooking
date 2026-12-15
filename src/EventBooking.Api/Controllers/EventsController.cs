@@ -16,17 +16,18 @@ public class EventsController : ControllerBase
     }
 
     [HttpGet]
-    public ActionResult<IReadOnlyList<EventListItem>> GetEvents()
+    // ASP.NET Core binds ct to the request; it is cancelled if the client disconnects.
+    public async Task<ActionResult<IReadOnlyList<EventListItem>>> GetEvents(CancellationToken ct)
     {
-        var events = _eventService.GetUpcoming();
+        var events = await _eventService.GetUpcomingAsync(ct);
         return Ok(events);
     }
 
     // The guid constraint matches only route values that can be parsed as a Guid.
     [HttpGet("{id:guid}")]
-    public ActionResult<EventListItem> GetEventById(Guid id)
+    public async Task<ActionResult<EventListItem>> GetEventById(Guid id, CancellationToken ct)
     {
-        var eventItem = _eventService.GetById(id);
+        var eventItem = await _eventService.GetByIdAsync(id, ct);
         if (eventItem is null)
         {
             return NotFound();

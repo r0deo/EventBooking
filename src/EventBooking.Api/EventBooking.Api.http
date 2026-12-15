@@ -1,12 +1,14 @@
 @EventBooking.Api_HostAddress = http://localhost:5216
 
+# Upcoming events only: expect the two future seeded events, not the past one.
+# @name upcoming
 GET {{EventBooking.Api_HostAddress}}/api/events
 Accept: application/json
 
 ###
 
-# Existing event: expect 200 OK.
-GET {{EventBooking.Api_HostAddress}}/api/events/64a48bf1-32b6-4726-a028-09b9831dd854
+# Existing event: expect 200 OK. Seeded IDs are random, so send the request above first.
+GET {{EventBooking.Api_HostAddress}}/api/events/{{upcoming.response.body.$[0].id}}
 Accept: application/json
 
 ###

@@ -15,7 +15,7 @@ builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 builder.Services.AddScoped<IEventService, EfEventService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-    
+
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

@@ -1,7 +1,7 @@
 namespace EventBooking.Api.Entities.Enums;
 
 
-public  enum UserRole
+public enum UserRole
 {
     Customer = 1,
     Admin = 2,

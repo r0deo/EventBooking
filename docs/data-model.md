@@ -61,7 +61,8 @@ erDiagram
 | Id | Guid | PK. |
 | EventId | Guid | Required FK to Event.Id; one booking is for one event. |
 | UserId | Guid | Required FK to User.Id; the customer placing the booking. |
-| Status | enum | Pending, Confirmed, Expired, or Cancelled. |
+| Currency | string | ISO 4217 code, exactly 3 characters (for example IQD, USD). |
+| Status | enum | Pending, Confirmed, Expired, or Cancelled; new bookings default to Pending. |
 | CreatedAt | DateTimeOffset | Booking creation time, stored in UTC. |
 
 ### BookingSeat
@@ -90,7 +91,8 @@ erDiagram
 | Id | Guid | PK identifying one seat offering at one event. |
 | EventId | Guid | Required FK to Event.Id. |
 | SeatId | Guid | Required FK to Seat.Id; (EventId, SeatId) is unique. |
-| Status | enum | Available, Held, or Booked. |
+| Price | decimal | Seat price for this event, decimal(18,2). |
+| Status | enum | Available, Held, or Booked; new seats default to Available. |
 | HoldExpiresAt | DateTimeOffset? | UTC expiry time; required while Held. |
 | HeldByUserId | Guid? | Optional FK to User.Id; required while Held. |
 | RowVersion | byte[] | SQL Server rowversion, generated and updated automatically by the database. |

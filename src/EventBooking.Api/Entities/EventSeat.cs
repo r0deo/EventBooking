@@ -5,14 +5,14 @@ public class EventSeat
 {
     public Guid Id {get; set;}
     
-    public Event? Event {get; set;}
+    public Event Event {get; set;} = null!;
     public Guid EventId {get; set;}
 
-    public Seat? Seat {get; set;}
+    public Seat Seat {get; set;} = null!;
     public Guid SeatId {get; set;}
 
     public decimal Price {get; set;}
-    public EventSeatStatus Status {get; set;}
+    public EventSeatStatus Status {get; set;} = EventSeatStatus.Available;
     public byte[] RowVersion {get; set;} = [];
 
 

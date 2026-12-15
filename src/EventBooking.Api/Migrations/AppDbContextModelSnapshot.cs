@@ -22,6 +22,67 @@ namespace EventBooking.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("EventBooking.Api.Entities.Booking", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("nchar(3)")
+                        .IsFixedLength();
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Bookings");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.BookingSeat", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("BookingId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EventSeatId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EventSeatId");
+
+                    b.HasIndex("BookingId", "EventSeatId")
+                        .IsUnique();
+
+                    b.ToTable("BookingSeats");
+                });
+
             modelBuilder.Entity("EventBooking.Api.Entities.Event", b =>
                 {
                     b.Property<Guid>("Id")
@@ -52,6 +113,51 @@ namespace EventBooking.Api.Migrations
                     b.ToTable("Events");
                 });
 
+            modelBuilder.Entity("EventBooking.Api.Entities.EventSeat", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EventId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("HeldByUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("HoldExpiresAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal>("Price")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<Guid>("SeatId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HeldByUserId");
+
+                    b.HasIndex("SeatId");
+
+                    b.HasIndex("EventId", "SeatId")
+                        .IsUnique();
+
+                    b.ToTable("EventSeats");
+                });
+
             modelBuilder.Entity("EventBooking.Api.Entities.Seat", b =>
                 {
                     b.Property<Guid>("Id")
@@ -72,6 +178,35 @@ namespace EventBooking.Api.Migrations
                         .IsUnique();
 
                     b.ToTable("Seats");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("EventBooking.Api.Entities.Venue", b =>
@@ -98,6 +233,44 @@ namespace EventBooking.Api.Migrations
                     b.ToTable("Venues");
                 });
 
+            modelBuilder.Entity("EventBooking.Api.Entities.Booking", b =>
+                {
+                    b.HasOne("EventBooking.Api.Entities.Event", "Event")
+                        .WithMany()
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventBooking.Api.Entities.User", "User")
+                        .WithMany("Bookings")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.BookingSeat", b =>
+                {
+                    b.HasOne("EventBooking.Api.Entities.Booking", "Booking")
+                        .WithMany("BookingSeats")
+                        .HasForeignKey("BookingId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventBooking.Api.Entities.EventSeat", "EventSeat")
+                        .WithMany()
+                        .HasForeignKey("EventSeatId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Booking");
+
+                    b.Navigation("EventSeat");
+                });
+
             modelBuilder.Entity("EventBooking.Api.Entities.Event", b =>
                 {
                     b.HasOne("EventBooking.Api.Entities.Venue", "Venue")
@@ -109,6 +282,32 @@ namespace EventBooking.Api.Migrations
                     b.Navigation("Venue");
                 });
 
+            modelBuilder.Entity("EventBooking.Api.Entities.EventSeat", b =>
+                {
+                    b.HasOne("EventBooking.Api.Entities.Event", "Event")
+                        .WithMany("EventSeats")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("EventBooking.Api.Entities.User", "HeldByUser")
+                        .WithMany()
+                        .HasForeignKey("HeldByUserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("EventBooking.Api.Entities.Seat", "Seat")
+                        .WithMany("EventSeats")
+                        .HasForeignKey("SeatId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Event");
+
+                    b.Navigation("HeldByUser");
+
+                    b.Navigation("Seat");
+                });
+
             modelBuilder.Entity("EventBooking.Api.Entities.Seat", b =>
                 {
                     b.HasOne("EventBooking.Api.Entities.Venue", "Venue")
@@ -118,6 +317,26 @@ namespace EventBooking.Api.Migrations
                         .IsRequired();
 
                     b.Navigation("Venue");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.Booking", b =>
+                {
+                    b.Navigation("BookingSeats");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.Event", b =>
+                {
+                    b.Navigation("EventSeats");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.Seat", b =>
+                {
+                    b.Navigation("EventSeats");
+                });
+
+            modelBuilder.Entity("EventBooking.Api.Entities.User", b =>
+                {
+                    b.Navigation("Bookings");
                 });
 
             modelBuilder.Entity("EventBooking.Api.Entities.Venue", b =>

@@ -8,7 +8,8 @@ using Microsoft.Extensions.DependencyInjection;
 namespace EventBooking.Api.Tests.Database;
 
 // Each test proves one rule from the entity configurations is enforced by SQL Server itself.
-public class ConstraintTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection(ApiCollection.Name)]
+public class ConstraintTests(ApiFactory factory)
 {
     [Fact]
     public async Task DuplicateSeatLabel_InSameVenue_ThrowsDbUpdateException()

@@ -7,7 +7,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace EventBooking.Api.Tests.Database;
 
-public class EventSeatTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection(ApiCollection.Name)]
+public class EventSeatTests(ApiFactory factory)
 {
     // The database itself refuses the same seat twice for one event, even if our code has a bug.
     [Fact]

@@ -10,7 +10,8 @@ using Microsoft.Extensions.DependencyInjection;
 namespace EventBooking.Api.Tests.Events;
 
 // All tests in this class share one database, so each test checks only the rows it created.
-public class EventsEndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
+[Collection(ApiCollection.Name)]
+public class EventsEndpointTests(ApiFactory factory)
 {
     [Fact]
     public async Task GetEvents_ReturnsUpcoming_AndNotPast()
@@ -102,7 +103,7 @@ public class EventsEndpointTests(ApiFactory factory) : IClassFixture<ApiFactory>
     }
 
     // Proves "now" is read on every request, not cached when the app starts.
-    // Moves the shared clock forward; the other tests compute their dates from the clock, so they are unaffected.
+    // Moves the clock shared by every test in the collection; the other tests compute their dates from the clock, so they are unaffected.
     [Fact]
     public async Task GetEvents_WhenClockPassesStart_EventDisappears()
     {

@@ -9,28 +9,28 @@ public class EfSeatService(AppDbContext db, TimeProvider timeProvider) : ISeatSe
 {
     public async Task<IReadOnlyList<SeatAvailability>?> GetSeatMapAsync(Guid eventId, CancellationToken ct)
     {
-        // Part 1: does the event exist?
-        var eventExists = await db.Events.AnyAsync(e => e.Id == eventId, ct);
+         var eventExists = await db.Events.AnyAsync(e => e.Id == eventId, ct);
         if (!eventExists)
         {
             return null;
         }
 
-        // Part 2: read the seats
-        var now = timeProvider.GetUtcNow();
+         var now = timeProvider.GetUtcNow();
 
-        return await db.EventSeats
+        var seats = await db.EventSeats
             .AsNoTracking()
             .Where(es => es.EventId == eventId)
-            .OrderBy(es => es.Seat.Label)
             .Select(es => new SeatAvailability(
                 es.Id,
                 es.Seat.Label,
                 es.Price,
-                // Part 3: an expired hold counts as available
+                // An expired hold counts as available.
                 es.Status == EventSeatStatus.Held && es.HoldExpiresAt <= now
                     ? EventSeatStatus.Available
                     : es.Status))
             .ToListAsync(ct);
+
+        // Sorted in memory: SQL would order "A10" before "A2". One event's seat map is small.
+        return [.. seats.OrderBy(s => s.Label, SeatLabelComparer.Instance)];
     }
 }
